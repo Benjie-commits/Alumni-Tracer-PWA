@@ -119,7 +119,7 @@ body { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
     <nav aria-label="Main">
         <a class="navlink hide-sm" href="{{ route('alumni.public') }}">Graduates</a>
         <a class="navlink hide-sm" href="{{ route('verify.show') }}">Verify a credential</a>
-        <button type="button" class="pill-btn hide-sm" data-palette-toggle onclick="sunatesTogglePalette()">Palette</button>
+        @include('partials.palette-switch', ['cls' => 'hide-sm'])
         <button type="button" class="pill-btn hide-sm" data-theme-toggle onclick="sunatesToggleTheme()">Light / dark</button>
         <a class="pill-btn fill" href="/app/login">Sign in</a>
     </nav>

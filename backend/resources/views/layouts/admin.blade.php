@@ -53,7 +53,7 @@
             <span class="who-role">{{ $user->role?->name }}</span>
             <a href="{{ route('admin.password.edit') }}" class="who-link">Change my password</a>
             <button type="button" data-theme-toggle onclick="sunatesToggleTheme()">Light / dark</button>
-            <button type="button" data-palette-toggle onclick="sunatesTogglePalette()">Palette</button>
+            @include('partials.palette-switch')
             <form method="post" action="{{ route('admin.logout') }}">
                 @csrf
                 <button type="submit">Sign out</button>
