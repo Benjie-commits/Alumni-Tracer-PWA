@@ -7,6 +7,8 @@
     <title>{{ isset($title) ? $title.' · ' : '' }}SUN Alumni Admin</title>
     <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
     <link rel="stylesheet" href="{{ asset('css/palette.css') }}">
+    {{-- Country code picker for phone boxes. Not deferred: it must register with Alpine before Livewire starts it. --}}
+    <script src="{{ asset('js/phone-input.js') }}" charset="utf-8"></script>
     @include('partials.theme')
     @livewireStyles
 </head>

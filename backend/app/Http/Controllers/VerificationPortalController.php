@@ -11,6 +11,7 @@ use App\Models\Programme;
 use App\Models\VerificationEscalation;
 use App\Services\Verification\CredentialLinkService;
 use App\Services\Verification\CredentialVerifier;
+use App\Support\PhoneNumber;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -75,7 +76,7 @@ class VerificationPortalController extends Controller
                 'organisation' => (string) $lookup->organisation,
                 'requester_name' => $data['requester_name'],
                 'requester_email' => $data['requester_email'],
-                'requester_phone' => $data['requester_phone'] ?? null,
+                'requester_phone' => PhoneNumber::tidy($data['requester_phone'] ?? null),
                 'subject_name' => (string) $lookup->query_name,
                 'subject_graduation_year' => $lookup->query_graduation_year,
                 'subject_programme' => $lookup->query_programme_id ? Programme::query()->find($lookup->query_programme_id)?->name : null,

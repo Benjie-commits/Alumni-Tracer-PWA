@@ -149,6 +149,30 @@ class VerificationPortalTest extends Phase3TestCase
         $this->assertSame('She says she finished in 2022.', $escalation->message);
     }
 
+    public function test_an_enquiry_phone_number_is_stored_with_its_country_code_when_it_can_be_read(): void
+    {
+        $programme = $this->programme('BSc Biology');
+        $this->graduate();
+        $this->check(['name' => 'Peter Ojok', 'programme_id' => $programme->id, 'graduation_year' => 2022]);
+
+        // Typed without the picker (script blocked or not loaded): still saved the way the picker would.
+        $this->enquiryFor(CredentialVerificationRequest::sole()->reference, ['requester_phone' => '0700 123 123'])->assertOk();
+
+        $this->assertSame('+256700123123', VerificationEscalation::sole()->requester_phone);
+    }
+
+    public function test_the_enquiry_form_offers_the_country_code_picker_and_works_without_it(): void
+    {
+        $this->graduate();
+        $this->graduate(); // two matches it cannot tell apart: the enquiry form is offered
+
+        $this->check(['programme_id' => $this->programme()->id, 'graduation_year' => 2024])
+            ->assertSee('<label for="requester-phone">Phone (optional)</label>', false)
+            ->assertSee('name="requester_phone"', false)   // an ordinary box until the script takes over
+            ->assertSee('data-phone', false)
+            ->assertSee('js/phone-input.js', false);
+    }
+
     public function test_sending_the_same_enquiry_twice_does_not_duplicate_it(): void
     {
         $this->check(['name' => 'Peter Ojok']);

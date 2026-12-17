@@ -44,6 +44,19 @@
         .muted { color: var(--muted); }
         .small { font-size: 13px; }
         label { display: flex; flex-direction: column; gap: 5px; margin-bottom: 14px; font-size: 14px; font-weight: 500; color: var(--muted); }
+        /* Phone box with a country code list (public/js/phone-input.js), as in the alumni app */
+        .phone-label { margin-bottom: 14px; } .phone-label > label { margin-bottom: 5px; }
+        .phone { display: flex; background: var(--bg); border: 1px solid color-mix(in srgb, var(--line) 65%, var(--muted)); border-radius: 10px; }
+        .phone:focus-within { border-color: var(--brand); box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 25%, transparent); }
+        .phone input { flex: 1; min-width: 0; background: transparent; border: 0; }
+        .phone input:focus { box-shadow: none; }
+        .phone-code { position: relative; flex: none; display: flex; align-items: center; padding: 0 12px 0 14px; border-right: 1px solid var(--line); font-weight: 500; white-space: nowrap; border-radius: 9px 0 0 9px; }
+        .phone-code:focus-within { background: color-mix(in srgb, var(--brand) 12%, transparent); }
+        .phone-code svg { width: 12px; height: 12px; margin-left: 4px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+        .phone-code select { position: absolute; inset: 0; height: 100%; min-height: 0; padding: 0; opacity: 0; cursor: pointer; }
+        .phone-code select option, .phone-code select optgroup { color: var(--ink); background: var(--panel); }
+        .phone-problem { display: block; margin-top: 5px; font-size: 13px; color: var(--warn); }
+        .phone-problem[hidden] { display: none; }
         input, select, textarea { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid color-mix(in srgb, var(--line) 65%, var(--muted)); border-radius: 10px; padding: 10px 14px; min-height: 48px; width: 100%; transition: border-color .15s var(--ease), box-shadow .15s var(--ease); }
         input:focus, select:focus, textarea:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 25%, transparent); }
         button:focus-visible, a:focus-visible { outline: 3px solid color-mix(in srgb, var(--brand) 55%, transparent); outline-offset: 2px; }

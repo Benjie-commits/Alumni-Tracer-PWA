@@ -31,10 +31,10 @@
                         <option value="whatsapp">WhatsApp</option>
                     </select>
                 </label>
-                <label>Phone number
-                    <input type="text" wire:model="testNumber" placeholder="+256700000000">
+                <div class="field"><label for="test-number">Phone number</label>
+                    <x-phone-input id="test-number" wire:model="testNumber" />
                     @error('testNumber')<span class="error">{{ $message }}</span>@enderror
-                </label>
+                </div>
                 <button type="submit" wire:loading.attr="disabled" wire:target="sendTest">Send test</button>
             </div>
             @if ($testResult)

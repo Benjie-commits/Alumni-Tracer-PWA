@@ -75,7 +75,7 @@
                 @error('programmeId')<span class="error">{{ $message }}</span>@enderror</label>
             <label class="field"><span>Year of study</span><input type="number" min="1" max="7" wire:model="yearOfStudy">@error('yearOfStudy')<span class="error">{{ $message }}</span>@enderror</label>
             <label class="field"><span>Email (optional)</span><input type="email" wire:model="email">@error('email')<span class="error">{{ $message }}</span>@enderror</label>
-            <label class="field"><span>Phone (optional)</span><input type="text" wire:model="phone">@error('phone')<span class="error">{{ $message }}</span>@enderror</label>
+            <div class="field"><label for="student-phone">Phone (optional)</label><x-phone-input id="student-phone" wire:model="phone" />@error('phone')<span class="error">{{ $message }}</span>@enderror</div>
         </div>
         <div class="actions">
             <label><input type="checkbox" wire:model="contactShared"> The student agreed that their mentor may see their email and phone</label>

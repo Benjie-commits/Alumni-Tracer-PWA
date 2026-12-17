@@ -9,6 +9,7 @@ use App\Models\MentorshipMatch;
 use App\Models\Programme;
 use App\Models\Student;
 use App\Support\Audit;
+use App\Support\PhoneNumber;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
@@ -88,7 +89,7 @@ class Mentorship extends Component
             'programme_id' => $this->programmeId === '' ? null : (int) $this->programmeId,
             'year_of_study' => $this->yearOfStudy === '' ? null : (int) $this->yearOfStudy,
             'email' => $this->email ?: null,
-            'phone' => $this->phone ?: null,
+            'phone' => PhoneNumber::tidy($this->phone),
             'contact_shared_at' => $this->contactShared ? ($student->contact_shared_at ?? now()) : null,
         ])->save();
 

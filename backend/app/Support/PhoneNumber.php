@@ -43,6 +43,18 @@ final class PhoneNumber
     }
 
     /**
+     * A number to store: the canonical "+256700123456" when it can be read, otherwise what was typed
+     * (a person can still use it), and null when empty. Staff forms and the public enquiry form use this,
+     * so numbers saved there match the ones saved from the alumni app.
+     */
+    public static function tidy(?string $raw): ?string
+    {
+        $raw = trim((string) $raw);
+
+        return $raw === '' ? null : (self::toE164($raw) ?? $raw);
+    }
+
+    /**
      * The last nine digits, used to find someone from an inbound message regardless of how the
      * number was originally typed into their profile.
      */
