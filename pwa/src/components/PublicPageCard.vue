@@ -1,6 +1,7 @@
 <script setup>
 import { onMounted, ref } from 'vue'
 import { api } from '../api.js'
+import Section from './Section.vue'
 
 /**
  * Your public page: off until you switch it on. You choose which optional parts show, and can take the
@@ -64,8 +65,7 @@ async function copyLink() {
 </script>
 
 <template>
-  <section v-if="state" class="card">
-    <h2>Your public page</h2>
+  <Section v-if="state" title="Your public page" :status="state.published ? 'On' : 'Off'" :on="state.published">
     <p class="hint small" style="margin-top:0">
       A page about you on the university's website, for employers, students and fellow graduates. Nothing is shown
       unless you switch it on, and you decide each part.
@@ -94,7 +94,7 @@ async function copyLink() {
         </fieldset>
       </template>
 
-      <button type="button" class="block" :disabled="busy" @click="save">{{ busy ? 'Saving…' : 'Save' }}</button>
+      <button type="button" class="block" :disabled="busy" @click="save">{{ busy ? 'Saving…' : 'Save public page' }}</button>
       <p v-if="saved" class="hint small" role="status">Saved.</p>
 
       <div v-if="state.published && state.url" class="actions" style="margin-top:12px">
@@ -102,5 +102,5 @@ async function copyLink() {
         <button type="button" class="secondary" @click="copyLink">{{ copied ? 'Copied' : 'Copy link' }}</button>
       </div>
     </template>
-  </section>
+  </Section>
 </template>

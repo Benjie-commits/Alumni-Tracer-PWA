@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Api;
 
+use App\Livewire\Admin\Settings;
 use App\Models\Programme;
 use App\Models\RegistrationChallenge;
 use App\Models\Setting;
@@ -53,6 +54,17 @@ class RegistrationHardeningTest extends ApiTestCase
         $this->postJson('/api/v1/auth/register-student', $this->studentPayload())->assertCreated();
     }
 
+    public function test_a_students_phone_must_look_like_a_number(): void
+    {
+        foreach (['<script>alert(1)</script>', 'call me', '123'] as $bad) {
+            $this->postJson('/api/v1/auth/register-student', $this->studentPayload(['phone' => $bad]))
+                ->assertUnprocessable()->assertJsonValidationErrors('phone');
+        }
+
+        $this->postJson('/api/v1/auth/register-student', $this->studentPayload(['phone' => '+447400123456']))->assertCreated();
+        $this->assertSame('+447400123456', Student::query()->where('student_number', '2201600099')->value('phone'));
+    }
+
     public function test_with_codes_off_a_matching_record_is_not_claimed_and_no_code_is_sent(): void
     {
         $sms = new FakeSmsGateway;
@@ -79,7 +91,7 @@ class RegistrationHardeningTest extends ApiTestCase
     public function test_only_an_ict_admin_can_switch_codes(): void
     {
         $admin = User::factory()->ictAdmin()->create();
-        Livewire::actingAs($admin)->test(\App\Livewire\Admin\Settings::class)->call('toggleOtp');
+        Livewire::actingAs($admin)->test(Settings::class)->call('toggleOtp');
         $this->assertFalse(Setting::enabled('registration.otp', true));
         $this->assertDatabaseHas('activity_logs', ['action' => 'settings.registration_otp']);
 

@@ -5,6 +5,7 @@ import { api, deviceName } from '../api.js'
 import { homeRoute, startSession } from '../session.js'
 import { useForm } from '../useForm.js'
 import Field from '../components/Field.vue'
+import PhoneInput from '../components/PhoneInput.vue'
 import PasswordInput from '../components/PasswordInput.vue'
 
 // Continuing students: a short form (one screen, only what is needed) for events, internships and mentoring.
@@ -82,8 +83,8 @@ async function register() {
     <Field label="Email" :error="errors.email" hint="You'll sign in with this.">
       <input v-model.trim="form.email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" required />
     </Field>
-    <Field label="Phone (optional)" :error="errors.phone">
-      <input v-model.trim="form.phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+256700000000" />
+    <Field label="Phone (optional)" input-id="phone" :error="errors.phone">
+      <PhoneInput id="phone" v-model="form.phone" />
     </Field>
     <Field label="Choose a password" :error="errors.password" hint="At least 8 characters.">
       <PasswordInput v-model="form.password" autocomplete="new-password" minlength="8" required />

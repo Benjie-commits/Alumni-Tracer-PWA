@@ -1,6 +1,7 @@
 <script setup>
 import { onMounted, ref } from 'vue'
 import { api } from '../api.js'
+import Section from './Section.vue'
 
 /**
  * FR-5 mentorship: offer to mentor current students, and see the students the university has matched
@@ -40,8 +41,7 @@ async function save() {
 </script>
 
 <template>
-  <section v-if="state" class="card">
-    <h2>Mentor a current student</h2>
+  <Section v-if="state" title="Mentor a current student" :status="state.mentees.length ? `${state.mentees.length} matched` : state.opted_in ? 'On' : 'Off'" :on="state.opted_in">
     <p class="hint small" style="margin-top:0">
       Share your experience with a Soroti University student in your field. The university makes each introduction;
       you can stop offering at any time.
@@ -58,7 +58,7 @@ async function save() {
         <span class="label">What could you help with? (optional)</span>
         <input v-model.trim="topics" maxlength="255" placeholder="e.g. careers in agribusiness, applying for a master's" />
       </label>
-      <button type="button" class="block" :disabled="busy" @click="save">{{ busy ? 'Saving…' : 'Save' }}</button>
+      <button type="button" class="block" :disabled="busy" @click="save">{{ busy ? 'Saving…' : 'Save mentoring' }}</button>
       <p v-if="saved" class="hint small" role="status">Saved.</p>
     </template>
 
@@ -77,5 +77,5 @@ async function save() {
         <span v-else class="hint small">The university will introduce you.</span>
       </div>
     </template>
-  </section>
+  </Section>
 </template>
