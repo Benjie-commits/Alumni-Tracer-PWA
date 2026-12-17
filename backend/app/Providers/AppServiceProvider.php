@@ -17,6 +17,7 @@ use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 use InvalidArgumentException;
@@ -59,6 +60,12 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->configureRateLimiting();
+
+        // Record ids in addresses are numbers. PostgreSQL treats looking up "abc" as an error (a 500 page),
+        // so anything else is simply a page that does not exist.
+        foreach (['profile', 'cycle', 'employmentRecord', 'credentialLink'] as $id) {
+            Route::pattern($id, '[0-9]{1,18}');
+        }
 
         // Spec section 9: HTTPS throughout. In production every generated link (survey, stop, reset,
         // verification) is https even if TLS ends at Nginx in front of PHP-FPM.

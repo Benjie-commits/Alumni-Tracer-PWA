@@ -7,7 +7,7 @@ Use anonymised historical records (spec 12), never live alumni data, on a stagin
 ## A. Automated suites (run before every release)
 
 ```powershell
-cd backend ; php artisan test        # needs the sunates_testing MySQL database
+cd backend ; php artisan test        # needs the local PostgreSQL test container, see README "Tests"
 cd pwa     ; npm test
 cd pwa     ; npm run build
 ```

@@ -23,9 +23,17 @@
         <env name="BCRYPT_ROUNDS" value="4"/>
         <env name="BROADCAST_CONNECTION" value="null"/>
         <env name="CACHE_STORE" value="array"/>
-        <!-- Tests run on MySQL (the production engine) against a dedicated database so RefreshDatabase never touches dev data. -->
-        <env name="DB_CONNECTION" value="mysql"/>
+        <!-- Tests WIPE their database. They run on PostgreSQL (the production engine) in a throwaway local container, and the
+             whole address is pinned here so that a developer's .env pointing at Supabase can never be what gets wiped.
+             Start the container as described in README.md, "Tests". The password is for that empty local container only. -->
+        <env name="DB_CONNECTION" value="pgsql"/>
+        <env name="DB_HOST" value="127.0.0.1"/>
+        <env name="DB_PORT" value="54329"/>
         <env name="DB_DATABASE" value="sunates_testing"/>
+        <env name="DB_USERNAME" value="postgres"/>
+        <env name="DB_PASSWORD" value="localtest"/>
+        <env name="DB_SSLMODE" value="prefer"/>
+        <env name="VERIFICATION_DB_CONNECTION" value=""/>
         <env name="DB_URL" value=""/>
         <env name="MAIL_MAILER" value="array"/>
         <env name="QUEUE_CONNECTION" value="sync"/>

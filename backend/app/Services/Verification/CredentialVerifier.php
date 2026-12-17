@@ -6,6 +6,7 @@ use App\Enums\VerificationChannel;
 use App\Enums\VerificationResult;
 use App\Models\AlumniProfile;
 use App\Models\CredentialVerificationRequest;
+use App\Support\Sql;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Validation\ValidationException;
 
@@ -96,7 +97,7 @@ class CredentialVerifier
      * either side so a LIKE on " word " only ever matches a whole word. Registrar spreadsheets carry
      * punctuation ("Okello Jr.", "Okello, Amina", "Amina (Grace) Okello") that the typed name never has.
      * Hyphens and commas separate words; other punctuation is dropped, as nameWords() drops it.
-     * Case and accents are left to the column's collation (utf8mb4, case- and accent-insensitive).
+     * Case and accents are dealt with by the caller, through Sql::fold().
      */
     public static function normalisedRecordedName(): string
     {
@@ -123,12 +124,12 @@ class CredentialVerifier
      */
     private function matching(array $words, ?int $programmeId, ?int $graduationYear)
     {
-        $recorded = self::normalisedRecordedName();
+        $recorded = Sql::fold(self::normalisedRecordedName());
 
         $query = AlumniProfile::query()->verifiable()->with('programme');
 
         foreach ($words as $word) {
-            $query->whereRaw("{$recorded} LIKE ?", ['% '.addcslashes($word, '%_\\').' %']);
+            $query->whereRaw("{$recorded} LIKE ?", ['% '.addcslashes(Sql::foldText($word), '%_\\').' %']);
         }
 
         return $query

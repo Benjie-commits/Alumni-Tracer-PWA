@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Models\AlumniProfile;
 use App\Models\NotificationLog;
 use App\Support\PhoneNumber;
+use App\Support\Sql;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 
@@ -137,8 +138,8 @@ class WhatsAppWebhookController extends Controller
         // Numbers are stored as typed (spaces, dashes, 0700...), so compare on the last nine digits only.
         AlumniProfile::query()
             ->where(fn ($q) => $q
-                ->whereRaw("RIGHT(REGEXP_REPLACE(COALESCE(phone, ''), '[^0-9]', ''), 9) = ?", [$last9])
-                ->orWhereRaw("RIGHT(REGEXP_REPLACE(COALESCE(whatsapp_number, ''), '[^0-9]', ''), 9) = ?", [$last9]))
+                ->whereRaw(Sql::lastNineDigits('phone').' = ?', [$last9])
+                ->orWhereRaw(Sql::lastNineDigits('whatsapp_number').' = ?', [$last9]))
             ->get()
             ->each(function (AlumniProfile $profile) {
                 $profile->setOptOut(null, true);

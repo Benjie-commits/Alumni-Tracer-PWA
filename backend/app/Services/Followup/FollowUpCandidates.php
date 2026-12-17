@@ -5,6 +5,7 @@ namespace App\Services\Followup;
 use App\Enums\MessageTemplate;
 use App\Enums\NotificationStatus;
 use App\Models\AlumniProfile;
+use App\Support\Sql;
 use Illuminate\Database\Eloquent\Builder;
 
 /**
@@ -37,7 +38,7 @@ class FollowUpCandidates
 
         return $query
             ->when($filters['programme_id'] ?? null, fn (Builder $q, $id) => $q->where('programme_id', (int) $id))
-            ->when($filters['graduation_year'] ?? null, fn (Builder $q, $year) => $q->where('graduation_year', (int) $year))
+            ->when($filters['graduation_year'] ?? null, fn (Builder $q, $year) => $q->where('graduation_year', Sql::year($year)))
             ->search($filters['search'] ?? null, false) // names and student numbers only: contact details stay out of it
             ->orderByDesc('graduation_year')
             ->orderBy('last_name')

@@ -114,7 +114,7 @@ class OutcomeReport
         [$id, $label] = match ($f->groupBy) {
             'department' => ['d.id', "CONCAT(s.name, ' › ', d.name)"],
             'programme' => ['pr.id', 'pr.name'],
-            'year' => ['p.graduation_year', 'CAST(p.graduation_year AS CHAR)'],
+            'year' => ['p.graduation_year', 'CAST(p.graduation_year AS CHAR(4))'],
             default => ['s.id', 's.name'],
         };
 
@@ -136,7 +136,7 @@ class OutcomeReport
             'COUNT(*) AS n',
             ...array_map(fn (string $key) => $sum("{$emp} = '{$key}'")." AS {$key}", array_keys(self::EMPLOYMENT)),
             $sum("{$fs} IN ('studying', 'planned')").' AS further_study_any',
-            $sum("{$sb} = 1").' AS business_yes',
+            $sum("{$sb} = true").' AS business_yes',
             $sum("{$sb} IS NOT NULL").' AS business_answered',
         ]);
     }

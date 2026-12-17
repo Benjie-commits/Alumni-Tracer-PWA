@@ -52,7 +52,7 @@ class AlumniRegistrationService
 
         $record = AlumniProfile::query()
             ->where('student_number', $studentNumber)
-            ->where('last_name', $lastName)
+            ->whereSurname($lastName)
             ->where('graduation_year', $year)
             ->first();
 

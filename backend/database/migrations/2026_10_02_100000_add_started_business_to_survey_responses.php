@@ -20,8 +20,9 @@ return new class extends Migration
 
         // Responses collected before this column existed: fill it from the stored answers.
         DB::table('survey_responses')->update([
-            'started_business' => DB::raw(
-                "CASE JSON_UNQUOTE(JSON_EXTRACT(answers, '$.started_business')) WHEN 'true' THEN 1 WHEN 'false' THEN 0 ELSE NULL END"
+            'started_business' => DB::raw(DB::connection()->getDriverName() === 'pgsql'
+                ? "CASE answers->>'started_business' WHEN 'true' THEN true WHEN 'false' THEN false ELSE NULL END"
+                : "CASE JSON_UNQUOTE(JSON_EXTRACT(answers, '$.started_business')) WHEN 'true' THEN 1 WHEN 'false' THEN 0 ELSE NULL END"
             ),
         ]);
     }

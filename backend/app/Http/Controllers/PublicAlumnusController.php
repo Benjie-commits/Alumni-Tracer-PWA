@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Enums\VerificationStatus;
 use App\Models\AlumniProfile;
+use App\Support\Sql;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\View\View;
@@ -20,8 +21,8 @@ class PublicAlumnusController extends Controller
 
         $people = $this->published()
             ->when($q !== '', fn ($query) => $query->where(function ($w) use ($q) {
-                $like = '%'.str_replace(['%', '_'], ['\%', '\_'], $q).'%';
-                $w->where('first_name', 'like', $like)->orWhere('last_name', 'like', $like);
+                $like = Sql::contains($q);
+                $w->whereRaw(Sql::fold('first_name').' LIKE ?', [$like])->orWhereRaw(Sql::fold('last_name').' LIKE ?', [$like]);
             }))
             ->with('programme.department.school')
             ->orderBy('last_name')->orderBy('first_name')
@@ -36,7 +37,7 @@ class PublicAlumnusController extends Controller
 
         $jobs = collect();
         if ($profile->showsOnPublicPage('work')) {
-            $jobs = $profile->employmentRecords()->orderByDesc('is_current')->orderByDesc('start_date')->get();
+            $jobs = $profile->employmentRecords()->newestFirst()->get();
         }
 
         return view('alumni.show', [

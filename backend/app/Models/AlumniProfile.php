@@ -7,6 +7,7 @@ use App\Enums\FurtherStudyStatus;
 use App\Enums\NotificationChannel;
 use App\Enums\RecordSource;
 use App\Enums\VerificationStatus;
+use App\Support\Sql;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
@@ -214,6 +215,12 @@ class AlumniProfile extends Model
         return $this->user_id !== null;
     }
 
+    /** Surname equal to the one typed, ignoring case and accents on either database. */
+    public function scopeWhereSurname(Builder $query, ?string $surname): Builder
+    {
+        return $query->whereRaw(Sql::fold('last_name').' = ?', [Sql::foldText((string) $surname)]);
+    }
+
     /**
      * Free-text match on name and student number, and on contact details only when the caller is
      * allowed to see them (otherwise searching would leak what the page hides).
@@ -225,16 +232,13 @@ class AlumniProfile extends Model
             return $query;
         }
 
-        $like = '%'.addcslashes($term, '%_\\').'%';
+        $like = Sql::contains($term);
 
         return $query->where(function (Builder $q) use ($like, $includeContact) {
-            $q->where('first_name', 'like', $like)
-                ->orWhere('last_name', 'like', $like)
-                ->orWhere('other_names', 'like', $like)
-                ->orWhere('student_number', 'like', $like);
+            $columns = ['first_name', 'last_name', 'other_names', 'student_number', ...($includeContact ? ['email', 'phone'] : [])];
 
-            if ($includeContact) {
-                $q->orWhere('email', 'like', $like)->orWhere('phone', 'like', $like);
+            foreach ($columns as $column) {
+                $q->orWhereRaw(Sql::fold($column).' LIKE ?', [$like]);
             }
         });
     }
@@ -253,14 +257,14 @@ class AlumniProfile extends Model
                 Programme::query()
                     ->select('programmes.id')
                     ->join('departments', 'departments.id', '=', 'programmes.department_id')
-                    ->where('departments.school_id', $id)
+                    ->where('departments.school_id', Sql::id($id))
             ))
             ->when($filters['department_id'] ?? null, fn (Builder $q, $id) => $q->whereIn(
                 'programme_id',
-                Programme::query()->select('id')->where('department_id', $id)
+                Programme::query()->select('id')->where('department_id', Sql::id($id))
             ))
-            ->when($filters['programme_id'] ?? null, fn (Builder $q, $id) => $q->where('programme_id', $id))
-            ->when($filters['graduation_year'] ?? null, fn (Builder $q, $year) => $q->where('graduation_year', $year))
+            ->when($filters['programme_id'] ?? null, fn (Builder $q, $id) => $q->where('programme_id', Sql::id($id)))
+            ->when($filters['graduation_year'] ?? null, fn (Builder $q, $year) => $q->where('graduation_year', Sql::year($year)))
             ->when($filters['verification_status'] ?? null, fn (Builder $q, $status) => $q->where('verification_status', $status))
             ->when($filters['ta_candidate'] ?? null, fn (Builder $q) => $q->whereNotNull('ta_flagged_at'));
     }

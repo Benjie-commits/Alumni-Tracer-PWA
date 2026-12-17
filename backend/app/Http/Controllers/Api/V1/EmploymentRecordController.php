@@ -16,7 +16,7 @@ class EmploymentRecordController extends Controller
     public function index(Request $request): AnonymousResourceCollection
     {
         return EmploymentRecordResource::collection(
-            $this->profile($request)->employmentRecords()->orderByDesc('is_current')->orderByDesc('start_date')->get()
+            $this->profile($request)->employmentRecords()->newestFirst()->get()
         );
     }
 
