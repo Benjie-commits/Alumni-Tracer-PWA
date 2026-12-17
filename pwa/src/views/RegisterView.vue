@@ -7,6 +7,7 @@ import { startSession } from '../session.js'
 import { useForm } from '../useForm.js'
 import Field from '../components/Field.vue'
 import PhoneInput from '../components/PhoneInput.vue'
+import Icon from '../components/Icon.vue'
 
 const router = useRouter()
 const schools = ref([])
@@ -107,8 +108,8 @@ async function resendCode() {
 
   <template v-else>
   <p class="who-choice">
-    <span class="chip on">🎓 I have graduated</span>
-    <RouterLink class="chip" :to="{ name: 'register-student' }">📚 I'm a continuing student</RouterLink>
+    <span class="chip on"><Icon name="cap" /> I have graduated</span>
+    <RouterLink class="chip" :to="{ name: 'register-student' }"><Icon name="book" /> I'm a continuing student</RouterLink>
   </p>
   <p class="muted">
     Enter your details as they appear on your academic records. If we find you, we'll send a code to the phone or email

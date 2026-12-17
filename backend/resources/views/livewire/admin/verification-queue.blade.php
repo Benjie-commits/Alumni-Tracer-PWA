@@ -49,6 +49,10 @@
             @endif
         </div>
     @empty
-        <div class="panel empty">Nothing waiting for review. 🎓</div>
+        <div class="panel empty">
+            @include('partials.icon', ['name' => 'check'])
+            <strong>You're up to date.</strong>
+            When a graduate signs up and can't be matched to the Registrar's records automatically, they appear here for you to check.
+        </div>
     @endforelse
 </div>

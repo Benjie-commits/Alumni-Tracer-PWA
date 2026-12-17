@@ -83,7 +83,7 @@
         .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
         .tile { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 22px; opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
         .tile.in { opacity: 1; transform: none; }
-        .tile .ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 22px; background: color-mix(in srgb, var(--accent) 14%, transparent); margin-bottom: 14px; }
+        .tile .ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); margin-bottom: 14px; }
         .tile h3 { margin: 0 0 6px; font-size: 18px; }
         .tile p { margin: 0; color: var(--muted); font-size: 15px; }
         .who { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); margin-bottom: 4px; }
@@ -189,10 +189,10 @@ body { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
             <p class="lead">Graduates, continuing students and university staff all sign in at the same door. You'll be taken to the right place for you.</p>
 
             <div class="grid">
-                <article class="tile"><div class="ic" aria-hidden="true">🎓</div><div class="who">Graduates</div><h3>Your alumni record</h3><p>Update where you work and how to reach you. Verify your degree for employers with a link.</p></article>
-                <article class="tile"><div class="ic" aria-hidden="true">📚</div><div class="who">Continuing students</div><h3>Internships &amp; mentors</h3><p>See internships and events for your programme, and ask for an alumni mentor.</p></article>
-                <article class="tile"><div class="ic" aria-hidden="true">💼</div><div class="who">Everyone</div><h3>Jobs &amp; events</h3><p>Opportunities shared by the university, aimed at people like you.</p></article>
-                <article class="tile"><div class="ic" aria-hidden="true">🏛️</div><div class="who">University staff</div><h3>The staff dashboard</h3><p>Registrar, ICT and QA: records, surveys and graduate outcomes.</p></article>
+                <article class="tile"><div class="ic">@include('partials.icon', ['name' => 'cap'])</div><div class="who">Graduates</div><h3>Your alumni record</h3><p>Update where you work and how to reach you. Verify your degree for employers with a link.</p></article>
+                <article class="tile"><div class="ic">@include('partials.icon', ['name' => 'book'])</div><div class="who">Continuing students</div><h3>Internships &amp; mentors</h3><p>See internships and events for your programme, and ask for an alumni mentor.</p></article>
+                <article class="tile"><div class="ic">@include('partials.icon', ['name' => 'briefcase'])</div><div class="who">Everyone</div><h3>Jobs &amp; events</h3><p>Opportunities shared by the university, aimed at people like you.</p></article>
+                <article class="tile"><div class="ic">@include('partials.icon', ['name' => 'building'])</div><div class="who">University staff</div><h3>The staff dashboard</h3><p>Registrar, ICT and QA: records, surveys and graduate outcomes.</p></article>
             </div>
 
             <div class="cta">

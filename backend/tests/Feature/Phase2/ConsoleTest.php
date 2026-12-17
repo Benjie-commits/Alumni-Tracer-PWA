@@ -7,12 +7,15 @@ use App\Enums\NotificationChannel;
 use App\Enums\NotificationStatus;
 use App\Enums\SurveyInvitationStatus;
 use App\Livewire\Admin\AlumniDetail;
+use App\Livewire\Admin\Dashboard;
 use App\Livewire\Admin\AlumniDirectory;
 use App\Livewire\Admin\Notifications;
 use App\Livewire\Admin\SurveyResponses;
 use App\Livewire\Admin\Surveys;
 use App\Models\AlumniProfile;
+use App\Models\MentorshipMatch;
 use App\Models\NotificationLog;
+use App\Models\Student;
 use App\Models\SurveyInvitation;
 use App\Models\SurveyResponse;
 use App\Models\TracerSurveyCycle;
@@ -451,5 +454,45 @@ class ConsoleTest extends Phase2TestCase
 
         $this->assertSame(1, AlumniProfile::taCandidates()->count(), 'answering yes flagged the strong graduate');
         $page->assertSee('View them');
+    }
+
+    public function test_the_dashboard_puts_waiting_work_first_for_staff_who_can_act_on_it(): void
+    {
+        AlumniProfile::factory()->pending()->count(2)->create();
+        Student::factory()->create(['mentor_requested_at' => now()]);
+        // Already matched: no longer waiting, even though the request is still on record.
+        $matched = Student::factory()->create(['mentor_requested_at' => now()]);
+        MentorshipMatch::create([
+            'alumni_profile_id' => $this->graduate()->id, 'student_id' => $matched->id, 'status' => 'active', 'started_at' => now(),
+        ]);
+
+        $registrar = $this->registrar();
+
+        $this->actingAs($registrar)->get(route('admin.dashboard'))
+            ->assertOk()
+            ->assertSeeInOrder(['Needs your attention', 'Graduates waiting to be verified', 'Students asking for a mentor', 'Totals', 'Alumni records'])
+            ->assertSee('Open the verification queue')
+            ->assertSee('Match mentors');
+
+        // 2 to verify, no employer enquiries, 1 student still waiting for a mentor
+        Livewire::actingAs($registrar)->test(Dashboard::class)
+            ->assertViewHas('attention', fn (array $items) => array_column($items, 'n') === [2, 0, 1]);
+    }
+
+    public function test_the_dashboard_says_so_when_nothing_is_waiting(): void
+    {
+        $this->actingAs($this->registrar())->get(route('admin.dashboard'))
+            ->assertSee('Nothing is waiting for you')
+            ->assertDontSee('Open the verification queue');
+    }
+
+    public function test_read_only_staff_see_the_totals_without_the_to_do_list(): void
+    {
+        AlumniProfile::factory()->pending()->create();
+
+        $this->actingAs($this->qa())->get(route('admin.dashboard'))
+            ->assertOk()
+            ->assertDontSee('Needs your attention')
+            ->assertSee('Waiting for staff to verify');
     }
 }

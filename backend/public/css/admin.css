@@ -144,6 +144,21 @@ a.card.go .small { display: block; margin-top: 8px; color: var(--link); }
 .card .n { font-size: 30px; font-weight: 650; line-height: 1.1; letter-spacing: -.01em; }
 .card .l { color: var(--muted); font-size: 12px; font-weight: 500; margin-top: 2px; }
 
+/* Dashboard: "Needs your attention" list first, then the totals */
+.attention ul { list-style: none; margin: 0; padding: 0; }
+.attention li { display: grid; grid-template-columns: 56px 1fr auto; gap: 14px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
+.attention li:first-child { border-top: 0; padding-top: 4px; }
+.attention .count { font-size: 26px; font-weight: 650; line-height: 1; text-align: center; color: var(--muted); }
+.attention li.waiting .count { color: var(--warn); background: var(--warn-bg); border-radius: 10px; padding: 10px 0; }
+.attention .what { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.attention li:not(.waiting) strong { font-weight: 550; color: var(--muted); }
+.attention .all-clear { margin: 0 0 8px; padding: 10px 14px; border-radius: 8px; background: var(--ok-bg); color: var(--ok); }
+.section-title { margin: 4px 0 12px; font-size: 13px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+@media (max-width: 640px) {
+  .attention li { grid-template-columns: 48px 1fr; }
+  .attention li > a { grid-column: 2; justify-self: start; }
+}
+
 .filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-bottom: 16px; }
 .filters label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 500; color: var(--muted); }
 
@@ -198,6 +213,9 @@ tbody tr:last-child td { border-bottom: 0; }
 .login .panel { padding: 30px; }
 .login .field { margin-bottom: 14px; }
 .empty { padding: 36px; text-align: center; color: var(--muted); }
+.empty .icon { display: block; width: 32px; height: 32px; margin: 0 auto 10px; color: var(--ok); }
+.empty strong { display: block; color: var(--ink); margin-bottom: 4px; }
+td.empty strong { display: inline; margin: 0; }
 
 
 /* ---- Outcome dashboards ------------------------------------------------------------------ */

@@ -85,7 +85,7 @@ async function remove(record) {
     <p v-if="message && editingId === null" class="alert bad" role="alert">{{ message }}</p>
 
     <section v-if="editingId === null" class="card">
-      <p v-if="records.length === 0" class="muted">Nothing here yet.</p>
+      <p v-if="records.length === 0" class="muted">No jobs added yet. Add your current or most recent job, even if it is self-employment or a family business. It helps the university show what its graduates go on to do.</p>
       <div v-for="record in records" :key="record.id" class="job">
         <strong>{{ record.employer }}</strong>
         <span v-if="record.job_title">{{ record.job_title }}</span>

@@ -62,7 +62,7 @@
                     </td>
                 </tr>
             @empty
-                <tr><td colspan="7" class="empty">No events yet.</td></tr>
+                <tr><td colspan="7" class="empty">No events yet. Fill in <strong>New event</strong> above to add the first one. It shows in the alumni app for the people you choose under Audience.</td></tr>
             @endforelse
             </tbody>
         </table>

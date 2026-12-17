@@ -59,7 +59,17 @@
                 @endif
             </div>
         @empty
-            <div class="panel empty" style="margin-top:14px">{{ $tab === 'open' ? 'Nothing waiting. 🎓' : 'No resolved enquiries yet.' }}</div>
+            <div class="panel empty" style="margin-top:14px">
+                @if ($tab === 'open')
+                    @include('partials.icon', ['name' => 'check'])
+                    <strong>No employer is waiting for an answer.</strong>
+                    When someone can't confirm a degree on the public <a href="{{ route('verify.show') }}">Verify a graduate</a> page and asks for help, it appears here.
+                @else
+                    @include('partials.icon', ['name' => 'inbox'])
+                    <strong>No resolved enquiries yet.</strong>
+                    Enquiries you mark as dealt with on the Waiting tab are kept here.
+                @endif
+            </div>
         @endforelse
 
         {{ $enquiries->links() }}
@@ -79,7 +89,7 @@
                         <td class="small">{{ $l->reference }}</td>
                     </tr>
                 @empty
-                    <tr><td colspan="6" class="empty">No lookups yet.</td></tr>
+                    <tr><td colspan="6" class="empty">No one has checked a degree yet. Every check on the public <a href="{{ route('verify.show') }}">Verify a graduate</a> page, or through a link a graduate shared, is recorded here.</td></tr>
                 @endforelse
                 </tbody>
             </table>

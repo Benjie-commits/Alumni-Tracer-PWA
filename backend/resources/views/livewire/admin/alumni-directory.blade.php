@@ -92,7 +92,7 @@
                     @endif
                 </tr>
             @empty
-                <tr><td colspan="{{ $showContact ? 7 : 6 }}" class="empty">No alumni match these filters.</td></tr>
+                <tr><td colspan="{{ $showContact ? 7 : 6 }}" class="empty">No alumni match these filters. Press <strong>Clear</strong> to see everyone, or check the spelling of the name or number.</td></tr>
             @endforelse
             </tbody>
         </table>

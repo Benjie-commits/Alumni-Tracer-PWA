@@ -50,7 +50,7 @@
                     <td><button type="button" class="secondary" wire:click="endMatch({{ $m->id }})" wire:confirm="End this mentorship?">End</button></td>
                 </tr>
             @empty
-                <tr><td colspan="5" class="empty">No current mentorships.</td></tr>
+                <tr><td colspan="5" class="empty">No current mentorships. Use <strong>Match a student with a mentor</strong> above to make the first one.</td></tr>
             @endforelse
             </tbody>
         </table>
@@ -107,7 +107,7 @@
                     <td><button type="button" class="secondary" wire:click="editStudent({{ $s->id }})">Edit</button></td>
                 </tr>
             @empty
-                <tr><td colspan="7" class="empty">No students recorded yet.</td></tr>
+                <tr><td colspan="7" class="empty">No students yet. Add one with the form above, or ask continuing students to sign up in the alumni app.</td></tr>
             @endforelse
             </tbody>
         </table>

@@ -64,7 +64,7 @@
                     </td>
                 </tr>
             @empty
-                <tr><td colspan="6" class="empty">No postings yet.</td></tr>
+                <tr><td colspan="6" class="empty">No postings yet. Fill in <strong>New posting</strong> above to add the first job or internship. It shows in the alumni app for the people you choose under Audience.</td></tr>
             @endforelse
             </tbody>
         </table>

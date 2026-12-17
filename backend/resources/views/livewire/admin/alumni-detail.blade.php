@@ -140,7 +140,7 @@
                     <td>{{ $job->is_current ? 'Present' : ($job->end_date?->format('M Y') ?? '—') }}</td>
                 </tr>
             @empty
-                <tr><td colspan="5" class="empty">Nothing recorded yet.</td></tr>
+                <tr><td colspan="5" class="empty">No jobs recorded yet. Only the graduate can add them, from Work in the alumni app.</td></tr>
             @endforelse
             </tbody>
         </table>

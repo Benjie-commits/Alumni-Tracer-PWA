@@ -18,7 +18,7 @@
         <button type="submit">Search</button>
     </form>
     @if ($people->isEmpty())
-        <p class="muted">{{ $q !== '' ? 'No published graduates match that name.' : 'No graduate has published a page yet.' }}</p>
+        <p class="muted">{{ $q !== '' ? 'No published graduates match that name.' : 'No graduate has published a page yet. Graduates can publish one from their profile in the alumni app.' }}</p>
     @else
         <div class="people">
             @foreach ($people as $p)
