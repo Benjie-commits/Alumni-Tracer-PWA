@@ -30,10 +30,11 @@
         .site-head { background: var(--bar); color: var(--bar-ink); }
         .site-head .in { max-width: {{ $wide ? '1040px' : '680px' }}; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
         .site-head a { color: inherit; text-decoration: none; }
+        .site-head .brand, .site-head nav > a { white-space: nowrap; }
         .site-head .brand { font-family: var(--display); font-weight: 600; font-size: 19px; display: inline-flex; align-items: center; gap: 9px; }
         .site-head .brand::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
         .site-head .brand small { font: 400 13px/1 'Instrument Sans', system-ui, sans-serif; opacity: .7; }
-        .site-head nav { display: flex; gap: 18px; font-size: 14px; }
+        .site-head nav { display: flex; align-items: center; gap: 18px; font-size: 14px; }
         .site-head nav a { opacity: .8; transition: opacity .15s var(--ease); }
         .site-head nav a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
         main { max-width: {{ $wide ? '1040px' : '680px' }}; margin: 0 auto; padding: 28px 20px 72px; }
@@ -57,7 +58,14 @@
         .error { color: var(--bad); font-size: 13px; }
         .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
         .site-foot { max-width: {{ $wide ? '1040px' : '680px' }}; margin: 0 auto; padding: 0 20px 40px; color: var(--muted); font-size: 13px; }
-        @media (max-width: 420px) { .row { grid-template-columns: 1fr; } .site-head nav { gap: 12px; } .site-head .brand small { display: none; } }
+        @media (max-width: 420px) { .row { grid-template-columns: 1fr; } .site-head .brand small { display: none; } }
+        @media (max-width: 620px) {
+            .site-head .in { padding: 8px 12px 8px 20px; }
+            .site-head nav { gap: 6px; }
+            .site-head nav > .wide { display: none; }
+            .site-head nav > .sign-in { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; font-size: 15px; font-weight: 600; opacity: 1; }
+            .site-head .site-menu { display: block; }
+        }
         @media (prefers-reduced-motion: reduce) { * { transition: none !important; } button:active { transform: none; } }
     
 /* Texture: fine paper grain on the page, a faint woven diagonal on the dark bars */
@@ -73,9 +81,10 @@ body { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
     <div class="in">
         <a class="brand" href="{{ route('home') }}">Soroti University <small>Alumni</small></a>
         <nav aria-label="Site">
-            <a href="{{ route('alumni.public') }}">Graduates</a>
-            <a href="{{ route('verify.show') }}">Verify a graduate</a>
-            <a href="/app/login">Sign in</a>
+            <a class="wide" href="{{ route('alumni.public') }}">Graduates</a>
+            <a class="wide" href="{{ route('verify.show') }}">Verify a graduate</a>
+            <a class="sign-in" href="/app/login">Sign in</a>
+            @include('partials.site-menu')
         </nav>
     </div>
 </header>

@@ -95,13 +95,28 @@ async function signOut() {
 
   <nav v-if="isSignedIn" class="tabs" aria-label="Main">
     <template v-if="isStudent">
-      <RouterLink :to="{ name: 'student-home' }">Home</RouterLink>
-      <RouterLink :to="{ name: 'opportunities' }">Internships &amp; events</RouterLink>
+      <RouterLink :to="{ name: 'student-home' }">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z" /></svg>
+        Home
+      </RouterLink>
+      <RouterLink :to="{ name: 'opportunities' }">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2" /><path d="M4 10h16M8 3v4M16 3v4" /></svg>
+        Internships &amp; events
+      </RouterLink>
     </template>
     <template v-else>
-      <RouterLink :to="{ name: 'profile' }">My profile</RouterLink>
-      <RouterLink :to="{ name: 'work' }">Work</RouterLink>
-      <RouterLink :to="{ name: 'opportunities' }">Jobs &amp; events</RouterLink>
+      <RouterLink :to="{ name: 'profile' }">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 20c1-4 4-6 8-6s7 2 8 6" /></svg>
+        My profile
+      </RouterLink>
+      <RouterLink :to="{ name: 'work' }">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2" /><path d="M9 8V5h6v3M3 13h18" /></svg>
+        Work
+      </RouterLink>
+      <RouterLink :to="{ name: 'opportunities' }">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2" /><path d="M4 10h16M8 3v4M16 3v4" /></svg>
+        Jobs &amp; events
+      </RouterLink>
     </template>
   </nav>
 </template>

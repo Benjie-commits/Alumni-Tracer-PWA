@@ -104,7 +104,8 @@
             .track, .slide > div, .tile { transition: none; }
             .tile { opacity: 1; transform: none; }
         }
-        @media (max-width: 560px) { .bar .logo small, .bar nav .hide-sm { display: none; } .down { display: none; } }
+        @media (max-width: 820px) { .bar nav .hide-sm { display: none; } .bar nav .site-menu { display: block; } }
+        @media (max-width: 560px) { .bar .logo small, .down { display: none; } }
     
 /* Texture: fine paper grain on the page, a faint woven diagonal on the dark bars */
 body { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
@@ -118,10 +119,11 @@ body { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
     <a class="logo" href="/">SUN Alumni<small>Soroti University</small></a>
     <nav aria-label="Main">
         <a class="navlink hide-sm" href="{{ route('alumni.public') }}">Graduates</a>
-        <a class="navlink hide-sm" href="{{ route('verify.show') }}">Verify a credential</a>
+        <a class="navlink hide-sm" href="{{ route('verify.show') }}">Verify a graduate</a>
         @include('partials.palette-switch', ['cls' => 'hide-sm'])
         <button type="button" class="pill-btn hide-sm" data-theme-toggle onclick="sunatesToggleTheme()">Light / dark</button>
         <a class="pill-btn fill" href="/app/login">Sign in</a>
+        @include('partials.site-menu', ['tools' => true])
     </nav>
 </header>
 

@@ -12,8 +12,18 @@
 </head>
 <body>
 @php($user = auth()->user())
+<header class="mobile-bar">
+    <button type="button" id="menu-open" aria-label="Open menu" aria-controls="side" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="brand" href="{{ route('admin.dashboard') }}">SUN Alumni</a>
+</header>
 <div class="shell">
-    <aside class="side">
+    <div class="side-shade" id="side-shade"></div>
+    <aside class="side" id="side">
+        <button type="button" class="side-close" id="menu-close" aria-label="Close menu">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
         <a class="brand" href="{{ route('home') }}" title="Back to the landing page">SUN Alumni<small>Soroti University · Alumni system</small></a>
         <nav>
             <span class="group">Overview</span>
@@ -60,10 +70,32 @@
             </form>
         </div>
     </aside>
-    <main class="main">
+    <main class="main" id="main">
         {{ $slot }}
     </main>
 </div>
+<script>
+    // Small screens: the side menu slides in over the page. Closed, CSS hides it from the keyboard and
+    // screen readers; open, the page behind it is inert so focus stays in the menu.
+    (function () {
+        var root = document.documentElement, main = document.getElementById('main');
+        var open = document.getElementById('menu-open'), close = document.getElementById('menu-close');
+        function set(on) {
+            root.classList.toggle('menu-open', on);
+            open.setAttribute('aria-expanded', on);
+            main.inert = on;
+            (on ? close : open).focus();
+        }
+        open.addEventListener('click', function () { set(true); });
+        close.addEventListener('click', function () { set(false); });
+        document.getElementById('side-shade').addEventListener('click', function () { set(false); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && root.classList.contains('menu-open')) set(false); });
+        // Turning a tablet or widening the window brings the full layout back, so never leave the page inert.
+        window.matchMedia('(min-width: 901px)').addEventListener('change', function (e) {
+            if (e.matches && root.classList.contains('menu-open')) { root.classList.remove('menu-open'); open.setAttribute('aria-expanded', false); main.inert = false; }
+        });
+    })();
+</script>
 @livewireScripts
 </body>
 </html>
