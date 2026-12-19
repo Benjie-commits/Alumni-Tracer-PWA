@@ -98,9 +98,33 @@ return [
             'prefix_indexes' => true,
             'search_path' => 'public',
             'sslmode' => env('DB_SSLMODE', 'require'),
+            // With DB_SSLMODE=verify-full and Supabase's certificate here, the app also checks it is really talking
+            // to Supabase, not only that the line is encrypted. See README, "Database: Supabase".
+            'sslrootcert' => env('DB_SSLROOTCERT'),
             // Supabase is far from the app, so every trip to it counts. By default PDO makes three trips per
             // query (prepare, run, clean up); this makes one, and values are still sent apart from the SQL.
             // Persistent connections also skip the slow sign-in on each page; off unless DB_PERSISTENT=true.
+            'options' => extension_loaded('pdo_pgsql') ? [
+                (PHP_VERSION_ID >= 80400 ? Pgsql::ATTR_DISABLE_PREPARES : PDO::PGSQL_ATTR_DISABLE_PREPARES) => true,
+                PDO::ATTR_PERSISTENT => (bool) env('DB_PERSISTENT', false),
+            ] : [],
+        ],
+
+        // Supabase, named separately so a MySQL site can hold both while it moves: fill in SUPABASE_DB_*, run
+        // `php artisan sunates:copy-to-supabase`, then set DB_CONNECTION=supabase. See docs/moving-to-supabase.md.
+        'supabase' => [
+            'driver' => 'pgsql',
+            'host' => env('SUPABASE_DB_HOST'),
+            'port' => env('SUPABASE_DB_PORT', '5432'),
+            'database' => env('SUPABASE_DB_DATABASE', 'postgres'),
+            'username' => env('SUPABASE_DB_USERNAME'),
+            'password' => env('SUPABASE_DB_PASSWORD', ''),
+            'charset' => 'utf8',
+            'prefix' => '',
+            'prefix_indexes' => true,
+            'search_path' => 'public',
+            'sslmode' => env('SUPABASE_DB_SSLMODE', 'require'),
+            'sslrootcert' => env('SUPABASE_DB_SSLROOTCERT'),
             'options' => extension_loaded('pdo_pgsql') ? [
                 (PHP_VERSION_ID >= 80400 ? Pgsql::ATTR_DISABLE_PREPARES : PDO::PGSQL_ATTR_DISABLE_PREPARES) => true,
                 PDO::ATTR_PERSISTENT => (bool) env('DB_PERSISTENT', false),

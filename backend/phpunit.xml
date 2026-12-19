@@ -35,6 +35,10 @@
         <env name="DB_SSLMODE" value="prefer"/>
         <env name="VERIFICATION_DB_CONNECTION" value=""/>
         <env name="DB_URL" value=""/>
+        <!-- Tests never reach a real Supabase project, even when backend/.env holds its details. -->
+        <env name="SUPABASE_DB_HOST" value="supabase-is-not-used-in-tests.invalid"/>
+        <env name="SUPABASE_DB_USERNAME" value=""/>
+        <env name="SUPABASE_DB_PASSWORD" value=""/>
         <env name="MAIL_MAILER" value="array"/>
         <env name="QUEUE_CONNECTION" value="sync"/>
         <!-- The SorotiUniERP hook is pinned to its defaults: a developer's real ERP settings in .env must never change what the tests see (or reach a real ERP). -->

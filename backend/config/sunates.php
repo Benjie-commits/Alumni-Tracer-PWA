@@ -207,6 +207,19 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Backups (sunates:backup, every night at 01:30; sunates:restore to put one back)
+    |--------------------------------------------------------------------------
+    | Supabase's free plan keeps no backups of its own. Each file holds personal data (names, contacts, password
+    | hashes), so keep the folder private. Pointing BACKUP_PATH at a synced folder (OneDrive, Google Drive) puts a
+    | copy off this computer automatically.
+    */
+    'backups' => [
+        'path' => env('BACKUP_PATH') ?: storage_path('app/private/backups'),
+        'keep' => (int) env('BACKUP_KEEP', 14),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Staff audit trail (spec Figure 1 "Activity logs", section 9)
     |--------------------------------------------------------------------------
     | Sensitive staff actions: record edits, verification decisions, exports, imports, account changes.

@@ -91,8 +91,14 @@ The app connects to Supabase as an ordinary PostgreSQL database; it does not use
    password in quotes and `DB_SSLMODE=require`. Never commit `.env`.
 3. `php artisan migrate --seed` creates the tables and reference data.
 
-The free plan pauses a project that is not used for a week and keeps no backups, so arrange both before it holds real
-records. Moving existing MySQL records across is a separate step: `migrate` only creates empty tables.
+The free plan pauses a project that is not used for a week and keeps no backups. The app makes its own every night
+(`php artisan sunates:backup`, restored with `sunates:restore`; see `BACKUP_PATH` in `.env.example`).
+
+**Moving a MySQL site to Supabase:** `php artisan sunates:copy-to-supabase` copies every record, with its id, and checks
+nothing is missing. Step-by-step for the person who runs the site: [docs/moving-to-supabase.md](docs/moving-to-supabase.md).
+
+For a check that the connection really goes to Supabase (not only that it is encrypted), download the project's
+certificate (Project Settings > Database > SSL) and set `DB_SSLMODE=verify-full` and `DB_SSLROOTCERT` to its path.
 
 `dev.ps1` and `start.cmd` still start the portable MySQL if it is installed; it is simply unused once `.env` points at Supabase.
 
