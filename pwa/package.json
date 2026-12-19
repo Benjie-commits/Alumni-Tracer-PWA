@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && vite build -c vite.server-pages.config.js",
     "preview": "vite preview",
-    "test": "node --test \"tests/**/*.test.js\""
+    "test": "node --test \"tests/**/*.test.js\"",
+    "build:server-pages": "vite build -c vite.server-pages.config.js"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.0.9",

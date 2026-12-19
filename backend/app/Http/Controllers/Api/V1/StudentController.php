@@ -31,13 +31,14 @@ class StudentController extends Controller
             'first_name' => ['required', 'string', 'max:100'],
             'last_name' => ['required', 'string', 'max:100'],
             'email' => ['required', 'email', 'max:255', Rule::unique('users', 'email')],
-            'phone' => ['nullable', 'string', 'max:32'],
+            'phone' => ['nullable', 'string', 'regex:/^\+?[0-9][0-9\s\-]{6,19}$/'],
             'programme_id' => ['required', 'integer', Rule::exists('programmes', 'id')],
             'year_of_study' => ['required', 'integer', 'between:1,7'],
             'password' => ['required', 'string', Password::min(8)->max(128)],
             'device_name' => ['nullable', 'string', 'max:100'],
         ], [
             'email.unique' => 'An account with this email already exists. Try signing in instead.',
+            'phone.regex' => 'Enter a valid phone number, e.g. +256700000000.',
         ]);
 
         $number = StudentNumber::normalise($data['student_number']);

@@ -7,6 +7,7 @@ use App\Models\AlumniProfile;
 use App\Models\Department;
 use App\Models\Programme;
 use App\Models\School;
+use App\Support\Sql;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
 use Livewire\Attributes\Url;
@@ -102,9 +103,9 @@ class AlumniDirectory extends Component
             ->paginate(25);
 
         $programmes = Programme::query()
-            ->when($this->departmentId, fn ($q, $id) => $q->where('department_id', $id))
+            ->when($this->departmentId, fn ($q, $id) => $q->where('department_id', Sql::id($id)))
             ->when(! $this->departmentId && $this->schoolId, fn ($q) => $q->whereIn(
-                'department_id', Department::query()->select('id')->where('school_id', $this->schoolId)
+                'department_id', Department::query()->select('id')->where('school_id', Sql::id($this->schoolId))
             ))
             ->orderBy('name')->get(['id', 'name']);
 
@@ -112,7 +113,7 @@ class AlumniDirectory extends Component
             'profiles' => $profiles,
             'schools' => School::orderBy('name')->get(['id', 'name']),
             'departments' => $this->schoolId
-                ? Department::where('school_id', $this->schoolId)->orderBy('name')->get(['id', 'name'])
+                ? Department::where('school_id', Sql::id($this->schoolId))->orderBy('name')->get(['id', 'name'])
                 : collect(),
             'programmes' => $programmes,
             'years' => AlumniProfile::query()->whereNotNull('graduation_year')->distinct()->orderByDesc('graduation_year')->pluck('graduation_year'),

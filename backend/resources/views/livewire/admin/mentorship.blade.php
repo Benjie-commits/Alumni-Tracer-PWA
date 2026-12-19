@@ -50,7 +50,7 @@
                     <td><button type="button" class="secondary" wire:click="endMatch({{ $m->id }})" wire:confirm="End this mentorship?">End</button></td>
                 </tr>
             @empty
-                <tr><td colspan="5" class="empty">No current mentorships.</td></tr>
+                <tr><td colspan="5" class="empty">No current mentorships. Use <strong>Match a student with a mentor</strong> above to make the first one.</td></tr>
             @endforelse
             </tbody>
         </table>
@@ -75,7 +75,7 @@
                 @error('programmeId')<span class="error">{{ $message }}</span>@enderror</label>
             <label class="field"><span>Year of study</span><input type="number" min="1" max="7" wire:model="yearOfStudy">@error('yearOfStudy')<span class="error">{{ $message }}</span>@enderror</label>
             <label class="field"><span>Email (optional)</span><input type="email" wire:model="email">@error('email')<span class="error">{{ $message }}</span>@enderror</label>
-            <label class="field"><span>Phone (optional)</span><input type="text" wire:model="phone">@error('phone')<span class="error">{{ $message }}</span>@enderror</label>
+            <div class="field"><label for="student-phone">Phone (optional)</label><x-phone-input id="student-phone" wire:model="phone" />@error('phone')<span class="error">{{ $message }}</span>@enderror</div>
         </div>
         <div class="actions">
             <label><input type="checkbox" wire:model="contactShared"> The student agreed that their mentor may see their email and phone</label>
@@ -107,7 +107,7 @@
                     <td><button type="button" class="secondary" wire:click="editStudent({{ $s->id }})">Edit</button></td>
                 </tr>
             @empty
-                <tr><td colspan="7" class="empty">No students recorded yet.</td></tr>
+                <tr><td colspan="7" class="empty">No students yet. Add one with the form above, or ask continuing students to sign up in the alumni app.</td></tr>
             @endforelse
             </tbody>
         </table>

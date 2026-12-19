@@ -167,7 +167,16 @@
                         </tr>
                     @endif
                 @empty
-                    <tr><td colspan="9" class="empty">No syncs yet.</td></tr>
+                    <tr><td colspan="9" class="empty">
+                        No syncs yet.
+                        @if (! $enabled)
+                            They will be listed here once the ERP is connected (see above).
+                        @elseif ($canRun)
+                            Press <strong>Test the connection</strong>, then <strong>Sync now</strong> above, or wait for the daily sync.
+                        @else
+                            The first one runs automatically every day at {{ config('sunates.erp.sync_at') }}.
+                        @endif
+                    </td></tr>
                 @endforelse
                 </tbody>
             </table>

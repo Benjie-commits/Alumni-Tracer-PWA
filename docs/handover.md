@@ -10,7 +10,7 @@ one lives and who holds it. Keep the filled-in credential register (section 3) i
 |---|---|---|
 | REST API + staff console | `backend/` (Laravel 13, PHP 8.3, Livewire 4) | PHP-FPM behind Nginx |
 | Alumni app (PWA) | `pwa/` (Vue 3, Vite, Workbox) | static files from `pwa/dist`, served by Nginx |
-| Database | MySQL 8.x, schema in `backend/database/migrations` (diagram: `docs/erd.md`) | `mysqld` |
+| Database | PostgreSQL on Supabase (MySQL 8.x also works), schema in `backend/database/migrations` (diagram: `docs/erd.md`) | hosted by Supabase |
 | Background work | `php artisan queue:work` (Supervisor) and `php artisan schedule:run` (cron, every minute) | `www-data` |
 
 Requirements and design: `SUN-ATES_Engineering_Specification.pdf`; how each requirement is met:
@@ -30,7 +30,7 @@ Requirements and design: `SUN-ATES_Engineering_Specification.pdf`; how each requ
 | Credential | Where it is used | Where it comes from | Rotate |
 |---|---|---|---|
 | `APP_KEY` | `backend/.env` | generated once (`php artisan key:generate`) | never casually: encrypted data depends on it |
-| MySQL `sunates` user password | `backend/.env` `DB_PASSWORD` | ICT | yearly or on staff change |
+| Supabase database password | `backend/.env` `DB_PASSWORD` | Supabase project settings | yearly or on staff change |
 | MySQL dump user | `/root/.my.cnf` on the server | ICT | yearly |
 | Backup GPG private key | ICT workstation + a sealed copy | ICT | when a holder leaves |
 | SMTP relay login | `MAIL_*` | university mail admin | per mail policy |
@@ -80,8 +80,8 @@ student's personal account.
 
 ## 7. Development
 
-Local setup, tests and demo data: root `README.md`. Tests need a MySQL database named `sunates_testing`
-(`phpunit.xml` forces that name so tests can never touch real data). Before changing schema, add a migration;
+Local setup, tests and demo data: root `README.md`. Tests need the local PostgreSQL container described
+there (`phpunit.xml` pins its address so tests can never touch real data). Before changing schema, add a migration;
 never edit one that has run in production.
 
 ## 8. Handover log

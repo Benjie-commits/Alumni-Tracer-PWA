@@ -30,10 +30,11 @@
         .site-head { background: var(--bar); color: var(--bar-ink); }
         .site-head .in { max-width: {{ $wide ? '1040px' : '680px' }}; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
         .site-head a { color: inherit; text-decoration: none; }
+        .site-head .brand, .site-head nav > a { white-space: nowrap; }
         .site-head .brand { font-family: var(--display); font-weight: 600; font-size: 19px; display: inline-flex; align-items: center; gap: 9px; }
         .site-head .brand::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
         .site-head .brand small { font: 400 13px/1 'Instrument Sans', system-ui, sans-serif; opacity: .7; }
-        .site-head nav { display: flex; gap: 18px; font-size: 14px; }
+        .site-head nav { display: flex; align-items: center; gap: 18px; font-size: 14px; }
         .site-head nav a { opacity: .8; transition: opacity .15s var(--ease); }
         .site-head nav a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
         main { max-width: {{ $wide ? '1040px' : '680px' }}; margin: 0 auto; padding: 28px 20px 72px; }
@@ -43,6 +44,19 @@
         .muted { color: var(--muted); }
         .small { font-size: 13px; }
         label { display: flex; flex-direction: column; gap: 5px; margin-bottom: 14px; font-size: 14px; font-weight: 500; color: var(--muted); }
+        /* Phone box with a country code list (public/js/phone-input.js), as in the alumni app */
+        .phone-label { margin-bottom: 14px; } .phone-label > label { margin-bottom: 5px; }
+        .phone { display: flex; background: var(--bg); border: 1px solid color-mix(in srgb, var(--line) 65%, var(--muted)); border-radius: 10px; }
+        .phone:focus-within { border-color: var(--brand); box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 25%, transparent); }
+        .phone input { flex: 1; min-width: 0; background: transparent; border: 0; }
+        .phone input:focus { box-shadow: none; }
+        .phone-code { position: relative; flex: none; display: flex; align-items: center; padding: 0 12px 0 14px; border-right: 1px solid var(--line); font-weight: 500; white-space: nowrap; border-radius: 9px 0 0 9px; }
+        .phone-code:focus-within { background: color-mix(in srgb, var(--brand) 12%, transparent); }
+        .phone-code svg { width: 12px; height: 12px; margin-left: 4px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+        .phone-code select { position: absolute; inset: 0; height: 100%; min-height: 0; padding: 0; opacity: 0; cursor: pointer; }
+        .phone-code select option, .phone-code select optgroup { color: var(--ink); background: var(--panel); }
+        .phone-problem { display: block; margin-top: 5px; font-size: 13px; color: var(--warn); }
+        .phone-problem[hidden] { display: none; }
         input, select, textarea { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid color-mix(in srgb, var(--line) 65%, var(--muted)); border-radius: 10px; padding: 10px 14px; min-height: 48px; width: 100%; transition: border-color .15s var(--ease), box-shadow .15s var(--ease); }
         input:focus, select:focus, textarea:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 25%, transparent); }
         button:focus-visible, a:focus-visible { outline: 3px solid color-mix(in srgb, var(--brand) 55%, transparent); outline-offset: 2px; }
@@ -57,7 +71,14 @@
         .error { color: var(--bad); font-size: 13px; }
         .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
         .site-foot { max-width: {{ $wide ? '1040px' : '680px' }}; margin: 0 auto; padding: 0 20px 40px; color: var(--muted); font-size: 13px; }
-        @media (max-width: 420px) { .row { grid-template-columns: 1fr; } .site-head nav { gap: 12px; } .site-head .brand small { display: none; } }
+        @media (max-width: 420px) { .row { grid-template-columns: 1fr; } .site-head .brand small { display: none; } }
+        @media (max-width: 620px) {
+            .site-head .in { padding: 8px 12px 8px 20px; }
+            .site-head nav { gap: 6px; }
+            .site-head nav > .wide { display: none; }
+            .site-head nav > .sign-in { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; font-size: 15px; font-weight: 600; opacity: 1; }
+            .site-head .site-menu { display: block; }
+        }
         @media (prefers-reduced-motion: reduce) { * { transition: none !important; } button:active { transform: none; } }
     
 /* Texture: fine paper grain on the page, a faint woven diagonal on the dark bars */
@@ -73,9 +94,10 @@ body { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
     <div class="in">
         <a class="brand" href="{{ route('home') }}">Soroti University <small>Alumni</small></a>
         <nav aria-label="Site">
-            <a href="{{ route('alumni.public') }}">Graduates</a>
-            <a href="{{ route('verify.show') }}">Verify a graduate</a>
-            <a href="/app/login">Sign in</a>
+            <a class="wide" href="{{ route('alumni.public') }}">Graduates</a>
+            <a class="wide" href="{{ route('verify.show') }}">Verify a graduate</a>
+            <a class="sign-in" href="/app/login">Sign in</a>
+            @include('partials.site-menu')
         </nav>
     </div>
 </header>

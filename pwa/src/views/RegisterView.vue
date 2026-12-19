@@ -6,6 +6,8 @@ import { api, deviceName } from '../api.js'
 import { startSession } from '../session.js'
 import { useForm } from '../useForm.js'
 import Field from '../components/Field.vue'
+import PhoneInput from '../components/PhoneInput.vue'
+import Icon from '../components/Icon.vue'
 
 const router = useRouter()
 const schools = ref([])
@@ -106,8 +108,8 @@ async function resendCode() {
 
   <template v-else>
   <p class="who-choice">
-    <span class="chip on">🎓 I have graduated</span>
-    <RouterLink class="chip" :to="{ name: 'register-student' }">📚 I'm a continuing student</RouterLink>
+    <span class="chip on"><Icon name="cap" /> I have graduated</span>
+    <RouterLink class="chip" :to="{ name: 'register-student' }"><Icon name="book" /> I'm a continuing student</RouterLink>
   </p>
   <p class="muted">
     Enter your details as they appear on your academic records. If we find you, we'll send a code to the phone or email
@@ -145,8 +147,8 @@ async function resendCode() {
     <Field label="Email" :error="errors.email" hint="You'll sign in with this.">
       <input v-model.trim="form.email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" required />
     </Field>
-    <Field label="Phone (optional)" :error="errors.phone" hint="For survey reminders by SMS or WhatsApp.">
-      <input v-model.trim="form.phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+256700000000" />
+    <Field label="Phone (optional)" input-id="phone" :error="errors.phone" hint="For survey reminders by SMS or WhatsApp.">
+      <PhoneInput id="phone" v-model="form.phone" />
     </Field>
     <Field label="Choose a password" :error="errors.password" hint="At least 8 characters.">
       <PasswordInput v-model="form.password" autocomplete="new-password" minlength="8" required />

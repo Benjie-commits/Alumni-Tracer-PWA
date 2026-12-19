@@ -103,13 +103,13 @@ class VerificationService
         return AlumniProfile::query()
             ->whereNull('user_id')
             ->where(function ($q) use ($pending) {
-                $q->where('last_name', $pending->last_name);
+                $q->whereSurname($pending->last_name);
 
                 if ($pending->declared_student_number) {
                     $q->orWhere('student_number', $pending->declared_student_number);
                 }
             })
-            ->when($pending->graduation_year, fn ($q, $year) => $q->orderByRaw('graduation_year = ? desc', [$year]))
+            ->when($pending->graduation_year, fn ($q, $year) => $q->orderByRaw('CASE WHEN graduation_year = ? THEN 0 ELSE 1 END', [$year]))
             ->with('programme.department.school')
             ->limit(10)
             ->get();

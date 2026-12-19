@@ -2,6 +2,8 @@
 
 namespace App\Services\Outcomes;
 
+use App\Support\Sql;
+
 /**
  * The slice of graduates an outcome report covers. Built from request input with every value
  * checked, so a hand-edited URL cannot ask for something the report does not understand.
@@ -34,6 +36,8 @@ final readonly class OutcomeFilters
             ? (int) $input[$key]
             : null;
 
+        $year = fn (string $key): ?int => $int($key) === null ? null : Sql::year($int($key));
+
         $source = in_array($input['source'] ?? null, self::SOURCES, true) ? $input['source'] : 'surveys';
         $milestone = $int('milestone');
 
@@ -44,8 +48,8 @@ final readonly class OutcomeFilters
             schoolId: $int('schoolId'),
             departmentId: $int('departmentId'),
             programmeId: $int('programmeId'),
-            yearFrom: $int('yearFrom'),
-            yearTo: $int('yearTo'),
+            yearFrom: $year('yearFrom'),
+            yearTo: $year('yearTo'),
             groupBy: array_key_exists($input['groupBy'] ?? null, self::GROUPS) ? $input['groupBy'] : 'school',
         );
     }

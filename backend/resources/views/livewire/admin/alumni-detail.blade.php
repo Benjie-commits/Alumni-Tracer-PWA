@@ -81,12 +81,12 @@
                     <label class="field"><span>Email</span>
                         <input type="email" wire:model="form.email">
                         @error('form.email')<span class="error">{{ $message }}</span>@else @if ($profile->user)<span class="muted small">Also their sign-in email: changing it changes how they sign in.</span>@endif @enderror</label>
-                    <label class="field"><span>Phone</span>
-                        <input type="text" wire:model="form.phone">
-                        @error('form.phone')<span class="error">{{ $message }}</span>@enderror</label>
-                    <label class="field"><span>WhatsApp</span>
-                        <input type="text" wire:model="form.whatsapp_number">
-                        @error('form.whatsapp_number')<span class="error">{{ $message }}</span>@enderror</label>
+                    <div class="field"><label for="alumnus-phone">Phone</label>
+                        <x-phone-input id="alumnus-phone" wire:model="form.phone" />
+                        @error('form.phone')<span class="error">{{ $message }}</span>@enderror</div>
+                    <div class="field"><label for="alumnus-whatsapp">WhatsApp</label>
+                        <x-phone-input id="alumnus-whatsapp" wire:model="form.whatsapp_number" />
+                        @error('form.whatsapp_number')<span class="error">{{ $message }}</span>@enderror</div>
                 @endunless
                 <label class="field"><span>City</span>
                     <input type="text" wire:model="form.city" @disabled($ro)></label>
@@ -140,7 +140,7 @@
                     <td>{{ $job->is_current ? 'Present' : ($job->end_date?->format('M Y') ?? '—') }}</td>
                 </tr>
             @empty
-                <tr><td colspan="5" class="empty">Nothing recorded yet.</td></tr>
+                <tr><td colspan="5" class="empty">No jobs recorded yet. Only the graduate can add them, from Work in the alumni app.</td></tr>
             @endforelse
             </tbody>
         </table>

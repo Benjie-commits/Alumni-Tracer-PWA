@@ -7,7 +7,7 @@ SorotiUniERP hook, and the staff follow-up route that stands in for LinkedIn mon
 
 | Folder | What it is | Stack (per spec section 8) |
 |---|---|---|
-| `backend/` | REST API for the alumni app **and** the staff console | Laravel 13, PHP 8.3, MySQL 8.x, Sanctum, Livewire 4 |
+| `backend/` | REST API for the alumni app **and** the staff console | Laravel 13, PHP 8.3, PostgreSQL 17 on Supabase (MySQL 8.x also works), Sanctum, Livewire 4 |
 | `pwa/` | Installable alumni app | Vue 3 + Vite, Workbox service worker |
 | `scripts/` | `dev.ps1` starts/stops the local stack on Windows | PowerShell |
 
@@ -35,14 +35,14 @@ Double-click **`start.cmd`** in the project folder: it builds the alumni app if 
 
 ## Local setup
 
-Requires **PHP 8.3+** (with `pdo_mysql`, `mbstring`, `intl`, `sodium`, `zip`, `gd`, `fileinfo`), **Composer 2**,
-**MySQL 8.x** and **Node 22+**.
+Requires **PHP 8.3+** (with `pdo_pgsql`, or `pdo_mysql` if you stay on MySQL, `mbstring`, `intl`, `sodium`, `zip`, `gd`, `fileinfo`), **Composer 2**,
+a **Supabase** project (or MySQL 8.x) and **Node 22+**.
 
 ```powershell
 # 1. Backend
 cd backend
 composer install
-copy .env.example .env          # then set DB_PORT / DB_PASSWORD for your MySQL
+copy .env.example .env          # then fill in the DB_ lines (see "Database: Supabase")
 php artisan key:generate
 php artisan migrate --seed      # schema, the four fixed roles, and the three survey questionnaires
 php artisan sunates:create-staff you@soroti.ac.ug --role=ict_admin --name="Your Name"   # prompts for a password
@@ -82,6 +82,26 @@ schools and programmes are Soroti University's):
 php artisan db:seed --class=DemoDataSeeder
 ```
 
+### Database: Supabase
+
+The app connects to Supabase as an ordinary PostgreSQL database; it does not use Supabase's web API, keys or sign-in.
+
+1. Create a project with the **Data API off** and **automatic row level security on**.
+2. From **Connect > Session pooler** copy the host, port (5432) and username into `backend/.env`, with the database
+   password in quotes and `DB_SSLMODE=require`. Never commit `.env`.
+3. `php artisan migrate --seed` creates the tables and reference data.
+
+The free plan pauses a project that is not used for a week and keeps no backups. The app makes its own every night
+(`php artisan sunates:backup`, restored with `sunates:restore`; see `BACKUP_PATH` in `.env.example`).
+
+**Moving a MySQL site to Supabase:** `php artisan sunates:copy-to-supabase` copies every record, with its id, and checks
+nothing is missing. Step-by-step for the person who runs the site: [docs/moving-to-supabase.md](docs/moving-to-supabase.md).
+
+For a check that the connection really goes to Supabase (not only that it is encrypted), download the project's
+certificate (Project Settings > Database > SSL) and set `DB_SSLMODE=verify-full` and `DB_SSLROOTCERT` to its path.
+
+`dev.ps1` and `start.cmd` still start the portable MySQL if it is installed; it is simply unused once `.env` points at Supabase.
+
 ### Without `dev.ps1` (installed PHP and MySQL, e.g. MySQL80 service on port 3306)
 
 Create the databases once in MySQL (`CREATE DATABASE sunates; CREATE DATABASE sunates_testing;` and grant your user
@@ -107,13 +127,16 @@ MySQL on port **3307** so it can sit beside another MySQL). Pass `-Tools <folder
 ### Tests
 
 ```powershell
-cd backend ; php artisan test     # runs against MySQL database `sunates_testing` (unit tests alone: --testsuite=Unit)
+# a throwaway PostgreSQL for the tests (docker works the same as podman)
+podman run -d --rm --name sunates-test-pg -p 127.0.0.1:54329:5432 -e POSTGRES_PASSWORD=localtest -e POSTGRES_DB=sunates_testing postgres:17-alpine
+
+cd backend ; php artisan test     # needs that container (unit tests alone: --testsuite=Unit)
 cd pwa     ; npm test             # Node's built-in runner
 cd pwa     ; npm run build        # production bundle in backend\public\app (served at /app)
 ```
 
-Create the `sunates_testing` database and grant your DB user access first; `phpunit.xml` forces that database name
-so `RefreshDatabase` can never touch development data. Tests use fake SMS/WhatsApp gateways and a frozen clock: nothing
+The tests wipe their database, so `phpunit.xml` pins the whole address to that local container: settings in `.env` are
+ignored and the tests cannot touch Supabase. Tests use fake SMS/WhatsApp gateways and a frozen clock: nothing
 is ever sent.
 
 ## Registration, verification and import (Phase 1)

@@ -8,6 +8,7 @@ use App\Jobs\SendSurveyInvitation;
 use App\Models\AlumniProfile;
 use App\Models\SurveyInvitation;
 use App\Models\TracerSurveyCycle;
+use App\Support\Sql;
 use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Carbon;
@@ -118,9 +119,11 @@ class SurveyScheduler
         return AlumniProfile::query()
             ->whereIn('verification_status', $statuses)
             // Graduation date if the Registrar has one, otherwise the end of the graduation year.
-            // MySQL date arithmetic (spec section 8): DATE_ADD clamps to month-end just as addMonthsNoOverflow does.
+            // Both databases clamp to month-end when adding months, just as addMonthsNoOverflow does.
             ->whereRaw(
-                "DATE_ADD(COALESCE(graduation_date, STR_TO_DATE(CONCAT(graduation_year, '-', ?), '%Y-%m-%d')), INTERVAL ? MONTH) BETWEEN ? AND ?",
+                Sql::isPostgres()
+                    ? "CAST(COALESCE(graduation_date, CAST(graduation_year || '-' || CAST(? AS text) AS date)) + make_interval(months => CAST(? AS integer)) AS date) BETWEEN ? AND ?"
+                    : "DATE_ADD(COALESCE(graduation_date, STR_TO_DATE(CONCAT(graduation_year, '-', ?), '%Y-%m-%d')), INTERVAL ? MONTH) BETWEEN ? AND ?",
                 [config('sunates.surveys.fallback_graduation_month_day'), $cycle->milestone_months, $from->toDateString(), $to->toDateString()]
             )
             // Reachable somehow: a phone to message, or an account to see the survey in the app.

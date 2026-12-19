@@ -6,17 +6,46 @@
         </div>
     </div>
 
+    @if ($canManage)
+        {{-- Work waiting for someone comes first; the totals below are for reading, not acting. --}}
+        @php($waiting = collect($attention)->sum('n'))
+        <section class="panel attention" aria-labelledby="attention-title">
+            <h2 id="attention-title">Needs your attention</h2>
+            @if ($waiting === 0)
+                <p class="all-clear">Nothing is waiting for you. New sign-ups, employer enquiries and mentor requests will appear here.</p>
+            @endif
+            <ul>
+                @foreach ($attention as $item)
+                    <li @class(['waiting' => $item['n'] > 0])>
+                        <span class="count">{{ number_format($item['n']) }}</span>
+                        <span class="what">
+                            <strong>{{ $item['label'] }}</strong>
+                            <span class="muted small">{{ $item['n'] > 0 ? $item['hint'] : 'None waiting.' }}</span>
+                        </span>
+                        @if ($item['n'] > 0)
+                            <a class="btn" href="{{ $item['href'] }}">{{ $item['action'] }}</a>
+                        @else
+                            <a class="small" href="{{ $item['href'] }}">Open</a>
+                        @endif
+                    </li>
+                @endforeach
+            </ul>
+        </section>
+    @endif
+
+    <h2 class="section-title">Totals</h2>
     <div class="cards">
         {{-- Every card opens the list behind its number (HCI: visible affordance, direct path to action). --}}
-        @php($canManage = auth()->user()->canManageRecords())
         <a class="card go" href="{{ route('admin.alumni.index') }}"><div class="n">{{ number_format($total) }}</div><div class="l">Alumni records</div><span class="small">Open directory →</span></a>
         <a class="card go" href="{{ route('admin.alumni.index', ['status' => 'verified']) }}"><div class="n">{{ number_format($verified) }}</div><div class="l">Registered &amp; verified</div><span class="small">See who →</span></a>
         <a class="card go" href="{{ route('admin.alumni.index', ['status' => 'unclaimed']) }}"><div class="n">{{ number_format($unclaimed) }}</div><div class="l">Not yet registered</div><span class="small">See who →</span></a>
-        <a class="card go" href="{{ $canManage ? route('admin.verification') : route('admin.alumni.index', ['status' => 'pending']) }}">
-            <div class="n">{{ number_format($pending) }}</div>
-            <div class="l">Awaiting your review</div>
-            <span class="small">{{ $canManage ? 'Review now →' : 'See who →' }}</span>
-        </a>
+        @unless ($canManage)
+            <a class="card go" href="{{ route('admin.alumni.index', ['status' => 'pending']) }}">
+                <div class="n">{{ number_format($pending) }}</div>
+                <div class="l">Waiting for staff to verify</div>
+                <span class="small">See who →</span>
+            </a>
+        @endunless
         <a class="card go" href="{{ route('admin.alumni.index') }}"><div class="n">{{ number_format($fresh) }}</div><div class="l">Updated by alumni in last 12 months</div><span class="small">Open directory →</span></a>
         <a class="card go" href="{{ route('admin.surveys') }}">
             <div class="n">{{ $surveysSent > 0 ? round($surveysDone / $surveysSent * 100).'%' : '—' }}</div>

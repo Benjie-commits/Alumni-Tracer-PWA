@@ -269,10 +269,10 @@ class ErpSourcesTest extends Phase4TestCase
      */
     private function erpView(array $rows, string $keyColumn = 'reg_no'): void
     {
-        DB::statement('DROP TEMPORARY TABLE IF EXISTS erp_graduates_view');
+        DB::statement('DROP TABLE IF EXISTS erp_graduates_view');
         DB::statement("CREATE TEMPORARY TABLE erp_graduates_view (
             {$keyColumn} VARCHAR(40), given VARCHAR(80), family VARCHAR(80), course VARCHAR(120),
-            conferred DATE NULL, modified DATETIME NULL, secret_column VARCHAR(40) NULL
+            conferred DATE NULL, modified TIMESTAMP NULL, secret_column VARCHAR(40) NULL
         )");
 
         foreach ($rows as $row) {

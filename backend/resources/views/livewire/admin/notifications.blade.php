@@ -31,10 +31,10 @@
                         <option value="whatsapp">WhatsApp</option>
                     </select>
                 </label>
-                <label>Phone number
-                    <input type="text" wire:model="testNumber" placeholder="+256700000000">
+                <div class="field"><label for="test-number">Phone number</label>
+                    <x-phone-input id="test-number" wire:model="testNumber" />
                     @error('testNumber')<span class="error">{{ $message }}</span>@enderror
-                </label>
+                </div>
                 <button type="submit" wire:loading.attr="disabled" wire:target="sendTest">Send test</button>
             </div>
             @if ($testResult)
@@ -87,7 +87,13 @@
                     <td class="small muted">{{ $log->error }}</td>
                 </tr>
             @empty
-                <tr><td colspan="7" class="empty">No messages match.</td></tr>
+                <tr><td colspan="7" class="empty">
+                    @if ($status !== '' || $channel !== '' || $template !== '')
+                        No messages match these filters. Set them back to <em>Any</em> to see every message.
+                    @else
+                        No messages sent yet. Survey invitations and reminders are listed here once they go out.@if ($isIct) To check SMS and WhatsApp work, send a test message above.@endif
+                    @endif
+                </td></tr>
             @endforelse
             </tbody>
         </table>

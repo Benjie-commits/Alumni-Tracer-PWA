@@ -8,6 +8,15 @@ use Tests\TestCase;
 
 class PhoneNumberTest extends TestCase
 {
+    public function test_tidy_stores_the_canonical_form_keeps_what_it_cannot_read_and_empties_to_null(): void
+    {
+        $this->assertSame('+256700123456', PhoneNumber::tidy('0700 123 456'));
+        $this->assertSame('+254712345678', PhoneNumber::tidy('+254 712 345 678'));
+        $this->assertSame('ask for reception', PhoneNumber::tidy('  ask for reception '));
+        $this->assertNull(PhoneNumber::tidy('   '));
+        $this->assertNull(PhoneNumber::tidy(null));
+    }
+
     /** @return array<string, array{0: ?string, 1: ?string}> */
     public static function ugandanNumbers(): array
     {

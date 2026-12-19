@@ -34,6 +34,9 @@ Schedule::command('sunates:prune-verification-data')->monthlyOn(1, '03:00')->tim
 // Audit-trail entries older than sunates.audit.retention_days.
 Schedule::command('model:prune', ['--model' => [RegistrationChallenge::class, ActivityLog::class]])->daily()->onOneServer();
 
+// Every record to a backup file (Supabase's free plan keeps none). Quiet hours, before the day's survey run.
+Schedule::command('sunates:backup')->dailyAt('01:30')->timezone($timezone)->withoutOverlapping()->onOneServer();
+
 // Housekeeping: expired API tokens and finished job records.
 Schedule::command('sanctum:prune-expired --hours=24')->daily()->onOneServer();
 Schedule::command('queue:prune-failed --hours=720')->weekly()->onOneServer();

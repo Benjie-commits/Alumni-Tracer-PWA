@@ -39,7 +39,7 @@
                     </tr>
                 @endif
             @empty
-                <tr><td colspan="6" class="empty">No one has answered this survey yet.</td></tr>
+                <tr><td colspan="6" class="empty">No one has answered this survey yet. Answers appear here as alumni complete it. <a href="{{ route('admin.surveys') }}">Tracer surveys</a> shows how many have been invited.</td></tr>
             @endforelse
             </tbody>
         </table>

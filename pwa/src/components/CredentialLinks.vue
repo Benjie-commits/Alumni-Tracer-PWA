@@ -1,6 +1,7 @@
 <script setup>
 import { onMounted, ref } from 'vue'
 import { api } from '../api.js'
+import Section from './Section.vue'
 import { shareOrCopy } from '../share.js'
 
 /**
@@ -59,8 +60,7 @@ async function remove(link) {
 </script>
 
 <template>
-  <section v-if="loaded" class="card">
-    <h2>Prove your degree to an employer</h2>
+  <Section v-if="loaded" title="Prove your degree to an employer" :status="links.length ? `${links.length} active` : ''" on>
     <p class="hint small" style="margin-top:0">
       Give an employer a private link. They see your name, programme and graduation year confirmed by the Registrar, and
       nothing else. It works for {{ meta.valid_days }} days and you can stop it any time.
@@ -86,5 +86,5 @@ async function remove(link) {
     <button v-if="meta.can_create && links.length < meta.max_active" class="block" type="button" :disabled="busy" style="margin-top:12px" @click="create">
       {{ busy ? 'Creating…' : links.length ? '+ Create another link' : 'Create a link for an employer' }}
     </button>
-  </section>
+  </Section>
 </template>

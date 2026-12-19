@@ -49,7 +49,13 @@
                     <td class="small muted">{{ $log->ip_address }}</td>
                 </tr>
             @empty
-                <tr><td colspan="7" class="empty">Nothing recorded yet.</td></tr>
+                <tr><td colspan="7" class="empty">
+                    @if ($action !== '' || $staff !== '')
+                        Nothing matches these filters. Set them back to <em>Any</em> and <em>Anyone</em> to see everything.
+                    @else
+                        Nothing recorded yet. Staff actions such as approvals, imports and setting changes are listed here as they happen.
+                    @endif
+                </td></tr>
             @endforelse
             </tbody>
         </table>

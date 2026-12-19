@@ -9,6 +9,7 @@ use App\Livewire\Admin\Concerns\AuthorizesStaff;
 use App\Models\AlumniProfile;
 use App\Models\Programme;
 use App\Support\Audit;
+use App\Support\PhoneNumber;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Livewire\Attributes\Computed;
@@ -87,6 +88,12 @@ class AlumniDetail extends Component
             'form.email.required' => 'This alumnus signs in with their email, so it cannot be left empty.',
             'form.email.unique' => 'Another account already uses this email.',
         ])['form'];
+
+        foreach (['phone', 'whatsapp_number'] as $field) {
+            if (array_key_exists($field, $validated)) {
+                $validated[$field] = PhoneNumber::tidy($validated[$field]);
+            }
+        }
 
         DB::transaction(function () use ($validated) {
             // Empty inputs arrive as '' but the columns want NULL.

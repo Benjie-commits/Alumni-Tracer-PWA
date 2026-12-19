@@ -35,7 +35,7 @@ async function save(wants) {
 </script>
 
 <template>
-  <h1>Hello{{ me?.student?.first_name ? `, ${me.student.first_name}` : '' }} 👋</h1>
+  <h1>Hello{{ me?.student?.first_name ? `, ${me.student.first_name}` : '' }}</h1>
   <p v-if="me?.student" class="muted">
     {{ me.student.programme || 'Programme not set' }} · Year {{ me.student.year_of_study }} · {{ me.student.student_number }}
   </p>

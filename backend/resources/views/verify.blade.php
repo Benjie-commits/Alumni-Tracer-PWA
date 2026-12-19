@@ -27,7 +27,9 @@
                 @error('requester_name')<div class="error">{{ $message }}</div>@enderror
                 <label>Your email, so we can reply <input type="email" name="requester_email" value="{{ old('requester_email', old('email')) }}" required maxlength="255" autocomplete="email"></label>
                 @error('requester_email')<div class="error">{{ $message }}</div>@enderror
-                <label>Phone (optional) <input type="tel" name="requester_phone" value="{{ old('requester_phone') }}" maxlength="32" autocomplete="tel"></label>
+                <div class="phone-label"><label for="requester-phone">Phone (optional)</label>
+                    <input type="tel" id="requester-phone" name="requester_phone" value="{{ old('requester_phone') }}" maxlength="32" autocomplete="tel" data-phone></div>
+                <script src="{{ asset('js/phone-input.js') }}" charset="utf-8" defer></script>
                 <label>Anything that would help us find them (optional) <textarea name="message" rows="3" maxlength="1000">{{ old('message') }}</textarea></label>
                 <button type="submit">Send to the Registrar</button>
             </form>
